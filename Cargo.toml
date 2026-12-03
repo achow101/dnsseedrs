@@ -17,7 +17,6 @@ rand = "0.8.5"
 ring = "0.17.8"
 rusqlite = "0.31.0"
 sha3 = "0.10.8"
-tar = "0.4.40"
 tokio = { version = "1.37.0", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
 
 [patch.crates-io]
