@@ -263,7 +263,9 @@ pub struct NetStatus {
     pub ipv6: bool,
     pub cjdns: bool,
     pub onion_proxy: Option<String>,
+    pub require_onion: bool,
     pub i2p_proxy: Option<String>,
+    pub require_i2p: bool,
 }
 
 #[derive(Clone, Eq, Hash, PartialEq)]

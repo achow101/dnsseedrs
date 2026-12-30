@@ -745,7 +745,13 @@ pub async fn crawler_thread(
     }
     match net_status.onion_proxy {
         Some(..) => println!("Onion proxy good"),
-        None => println!("Onion proxy bad"),
+        None => {
+            println!("Onion proxy bad");
+            if net_status.require_onion {
+                eprintln!("Onion proxy required but not available");
+                std::process::exit(1);
+            }
+        }
     }
 
     println!("Checking I2P proxy");
@@ -778,7 +784,13 @@ pub async fn crawler_thread(
     }
     match net_status.i2p_proxy {
         Some(..) => println!("I2P proxy good"),
-        None => println!("I2P proxy bad"),
+        None => {
+            println!("I2P proxy bad");
+            if net_status.require_i2p {
+                eprintln!("I2P proxy required but not available");
+                std::process::exit(1);
+            }
+        }
     }
 
     // Semaphore to limit how many tasks are spawned

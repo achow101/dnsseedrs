@@ -50,8 +50,14 @@ struct Args {
     #[arg(short, long, default_value = "127.0.0.1:9050")]
     onion_proxy: String,
 
+    #[arg(long, default_value_t = false)]
+    require_onion: bool,
+
     #[arg(short, long, default_value = "127.0.0.1:4447")]
     i2p_proxy: String,
+
+    #[arg(long, default_value_t = false)]
+    require_i2p: bool,
 
     #[arg(short, long, default_value_t = 24)]
     threads: usize,
@@ -162,7 +168,9 @@ async fn main() {
         ipv6: !args.no_ipv6,
         cjdns: args.cjdns_reachable,
         onion_proxy: Some(args.onion_proxy),
+        require_onion: args.require_onion,
         i2p_proxy: Some(args.i2p_proxy),
+        require_i2p: args.require_i2p,
     };
 
     let db_conn = Arc::new(Mutex::new(
